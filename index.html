@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nerissa | Salesforce Consultant Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f0e;
+    --surface: #141716;
+    --surface2: #1c1f1d;
+    --border: rgba(255,255,255,0.07);
+    --gold: #c9a84c;
+    --gold-dim: rgba(201,168,76,0.15);
+    --sage: #8aad8f;
+    --sage-dim: rgba(138,173,143,0.12);
+    --cream: #f0ebe0;
+    --muted: rgba(240,235,224,0.45);
+    --faint: rgba(240,235,224,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === NOISE TEXTURE === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === HERO === */
+  header {
+    position: relative;
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-sub {
+    margin-top: 28px;
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .header-meta {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .meta-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .meta-stat .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* === NAV PILLS === */
+  nav {
+    padding: 24px 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: rgba(13,15,14,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: none;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .pill:hover, .pill.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  /* === MAIN LAYOUT === */
+  main { padding: 0 60px 80px; }
+
+  .section {
+    padding-top: 64px;
+    scroll-margin-top: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 36px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .section-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  /* === CARD GRID === */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px; height: 0;
+    background: var(--gold);
+    transition: height 0.3s ease;
+  }
+
+  .card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-2px); }
+  .card:hover::before { height: 100%; }
+
+  .card-sector {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 10px;
+  }
+
+  .card-client {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .card-title {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--faint);
+  }
+
+  .tag.highlight { border-color: rgba(201,168,76,0.3); color: rgba(201,168,76,0.6); }
+
+  /* === FEATURED LARGE CARDS === */
+  .card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--surface) 0%, #181c1a 100%);
+    border-color: rgba(201,168,76,0.15);
+  }
+
+  @media (max-width: 760px) {
+    .card.featured { grid-column: span 1; }
+  }
+
+  .card.featured .card-client { font-size: 28px; }
+
+  .card.featured .card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .card.featured .card-body { grid-template-columns: 1fr; }
+  }
+
+  .scope-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .scope-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* === SUPPORT TABLE === */
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .support-item {
+    background: var(--surface);
+    padding: 22px 24px;
+    transition: background 0.2s;
+  }
+
+  .support-item:hover { background: var(--surface2); }
+
+  .support-client {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .support-detail {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .support-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--sage-dim);
+    color: var(--sage);
+    border: 1px solid rgba(138,173,143,0.2);
+  }
+
+  /* === SECTORS BAR === */
+  .sectors {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sector-chip {
+    padding: 10px 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 20px;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  /* === KEYFRAMES === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .grid .card:nth-child(1) { animation-delay: 0s; }
+  .grid .card:nth-child(2) { animation-delay: 0.05s; }
+  .grid .card:nth-child(3) { animation-delay: 0.1s; }
+  .grid .card:nth-child(4) { animation-delay: 0.15s; }
+  .grid .card:nth-child(5) { animation-delay: 0.2s; }
+  .grid .card:nth-child(6) { animation-delay: 0.25s; }
+
+  /* === DIVIDER LINE === */
+  .line { width: 48px; height: 1px; background: var(--gold); margin: 20px 0; }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    header, nav, main, footer { padding-left: 24px; padding-right: 24px; }
+    nav { padding-top: 16px; padding-bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="eyebrow">Salesforce Consultant · 4+ Years · Global Clients</div>
+  <h1>Salesforce<br><em>Portfolio</em></h1>
+  <div class="line"></div>
+  <p class="header-sub">
+    End-to-end Salesforce delivery across the nonprofit, philanthropy, and international development sectors — from discovery and architecture through implementation, automation, and long-term managed support.
+  </p>
+  <div class="header-meta">
+    <div class="meta-stat">
+      <span class="num">30+</span>
+      <span class="label">Engagements</span>
+    </div>
+    <div class="meta-stat">
+      <span class="num">20+</span>
+      <span class="label">Clients</span>
+    </div>
+    <div class="meta-stat">
+      <span class="num">5</span>
+      <span class="label">Sectors</span>
+    </div>
+    <div class="meta-stat">
+      <span class="num">4+</span>
+      <span class="label">Years</span>
+    </div>
+  </div>
+</header>
+
+<!-- BIO -->
+<section id="bio" style="padding: 72px 60px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
+
+  <div>
+    <div class="eyebrow" style="margin-bottom:16px">About</div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(28px,4vw,44px); font-weight:300; line-height:1.1; color:var(--cream); margin-bottom:24px;">
+      Nerissa Roberts
+    </h2>
+    <div class="line"></div>
+    <p style="color:var(--muted); font-size:14px; line-height:1.9; margin-bottom:18px;">
+      Senior Service Delivery Analyst at <span style="color:var(--cream)">Vera Solutions</span>, a Salesforce partner specialising in impact-driven organisations. Since 2022, I've led discovery, implementation, and managed support engagements for a global portfolio of nonprofits, foundations, UN agencies, and international development organisations.
+    </p>
+    <p style="color:var(--muted); font-size:14px; line-height:1.9; margin-bottom:18px;">
+      Before Salesforce, I spent a decade at <span style="color:var(--cream)">forgood.co.za</span> — South Africa's largest volunteering platform — as their Operations, Cause & Marketing Manager. That experience gave me deep roots in the nonprofit sector and a strong instinct for the operational realities that shape the systems I now build.
+    </p>
+    <p style="color:var(--muted); font-size:14px; line-height:1.9;">
+      Earlier still, I built a career in journalism and photography — at The Citizen, Media24, and Gallo Images — which gave me a foundation in precision, storytelling, and communication that still shapes how I work with clients today.
+    </p>
+  </div>
+
+  <div>
+    <!-- Certifications -->
+    <div style="margin-bottom:40px;">
+      <div class="eyebrow" style="margin-bottom:16px">Salesforce Certifications</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="cert-row">Salesforce Administrator</div>
+        <div class="cert-row">Associate Administrator</div>
+        <div class="cert-row">Business Analyst</div>
+        <div class="cert-row">Platform App Builder</div>
+        <div class="cert-row">Experience Cloud Consultant</div>
+        <div class="cert-row">User Experience Designer</div>
+        <div class="cert-row">Sharing & Visibility Architect</div>
+        <div class="cert-row">AI Associate</div>
+      </div>
+    </div>
+
+    <!-- What I do -->
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px">Current Focus Areas</div>
+      <div style="display:flex; flex-wrap:wrap; gap:7px;">
+        <span class="tag highlight">Implementation Lead</span>
+        <span class="tag highlight">Managed Support</span>
+        <span class="tag highlight">Discovery & Design</span>
+        <span class="tag">Flow Automation</span>
+        <span class="tag">NPSP</span>
+        <span class="tag">Amp Impact / GMS</span>
+        <span class="tag">Security & Sharing</span>
+        <span class="tag">Client Training</span>
+        <span class="tag">Technical Documentation</span>
+        <span class="tag">Integrations</span>
+        <span class="tag">Data Migration</span>
+        <span class="tag">Stakeholder Management</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .cert-row {
+    font-size: 13px;
+    color: var(--cream);
+    padding: 9px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s;
+  }
+  .cert-row::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .cert-row:hover { border-color: rgba(201,168,76,0.3); }
+
+  @media (max-width: 768px) {
+    #bio { grid-template-columns: 1fr; gap: 40px; padding: 48px 24px; }
+  }
+</style>
+
+<!-- NAV -->
+<nav>
+  <a class="pill" href="#bio">About</a>
+  <a class="pill active" href="#implementations">Implementations</a>
+  <a class="pill" href="#discovery">Discovery & Design</a>
+  <a class="pill" href="#portals">Portals & Integrations</a>
+  <a class="pill" href="#support">Managed Support</a>
+  <a class="pill" href="#capabilities">Capabilities</a>
+</nav>
+
+<main>
+
+  <!-- IMPLEMENTATIONS -->
+  <section class="section" id="implementations">
+    <div class="section-header">
+      <h2 class="section-title">Full Implementations</h2>
+      <span class="section-count">08 projects</span>
+    </div>
+
+    <div class="grid">
+
+      <!-- GCERF Featured -->
+      <div class="card featured">
+        <div class="card-sector">International Development · Grant Management</div>
+        <div class="card-client">GCERF</div>
+        <div class="card-title">Global Community Engagement & Resilience Fund — end-to-end Grant Management System</div>
+        <div class="card-body">
+          <div>
+            <div class="scope-label">Phase 1 — Discovery & Design</div>
+            <div class="scope-text">Full discovery process mapping GCERF's grant lifecycle. Stakeholder workshops, requirements documentation, solution architecture for a custom Salesforce GMS on the Amp Impact framework.</div>
+          </div>
+          <div>
+            <div class="scope-label">Phase 2 — MVP Implementation</div>
+            <div class="scope-text">Built and deployed the GMS MVP. Configured application management, grant agreements, reporting cycles, and compliance workflows. Followed by ongoing managed support (16 hrs/month).</div>
+          </div>
+        </div>
+        <div class="card-tags" style="margin-top:20px">
+          <span class="tag highlight">Amp Impact</span>
+          <span class="tag highlight">GMS</span>
+          <span class="tag">Discovery & Design</span>
+          <span class="tag">MVP Build</span>
+          <span class="tag">Managed Support</span>
+          <span class="tag">NPSP</span>
+        </div>
+      </div>
+
+      <!-- Yayasan Hasanah -->
+      <div class="card">
+        <div class="card-sector">Foundation · Southeast Asia</div>
+        <div class="card-client">Yayasan Hasanah</div>
+        <div class="card-title">Amp Impact Grant Management System implementation for Malaysia's national endowment fund</div>
+        <div class="card-tags">
+          <span class="tag highlight">Amp Impact</span>
+          <span class="tag highlight">GMS</span>
+          <span class="tag">NPSP</span>
+          <span class="tag">Full Implementation</span>
+        </div>
+      </div>
+
+      <!-- Oak Foundation Amp Impact -->
+      <div class="card">
+        <div class="card-sector">Philanthropy · International</div>
+        <div class="card-client">Oak Foundation</div>
+        <div class="card-title">Amp Impact 3× Programme onboarding — multi-programme configuration and data migration</div>
+        <div class="card-tags">
+          <span class="tag highlight">Amp Impact</span>
+          <span class="tag">Programme Management</span>
+          <span class="tag">Data Migration</span>
+          <span class="tag">Configuration</span>
+        </div>
+      </div>
+
+      <!-- Earthworm Foundation -->
+      <div class="card">
+        <div class="card-sector">Environment · Supply Chain</div>
+        <div class="card-client">Earthworm Foundation</div>
+        <div class="card-title">CRM + Projects MVP build (Terra), followed by project management enhancements in Phase 2</div>
+        <div class="card-tags">
+          <span class="tag highlight">CRM</span>
+          <span class="tag">Project Management</span>
+          <span class="tag">MVP Build</span>
+          <span class="tag">Enhancements</span>
+        </div>
+      </div>
+
+      <!-- EIT Food -->
+      <div class="card">
+        <div class="card-sector">Innovation · Food Sector</div>
+        <div class="card-client">EIT Food</div>
+        <div class="card-title">Phase 4 project management implementation, followed by Phase 5 funding umbrella configuration and automation build</div>
+        <div class="card-tags">
+          <span class="tag highlight">Automation / Flow</span>
+          <span class="tag">Project Mgmt</span>
+          <span class="tag">Funding Structures</span>
+          <span class="tag">Multi-phase</span>
+        </div>
+      </div>
+
+      <!-- FEBA -->
+      <div class="card">
+        <div class="card-sector">Faith Sector · Fundraising</div>
+        <div class="card-client">FEBA</div>
+        <div class="card-title">Fundraising QuickStart — NPSP configuration, donation processing, and supporter journeys</div>
+        <div class="card-tags">
+          <span class="tag highlight">NPSP</span>
+          <span class="tag">Fundraising</span>
+          <span class="tag">QuickStart</span>
+          <span class="tag">Donor Management</span>
+        </div>
+      </div>
+
+      <!-- Grassroot Soccer -->
+      <div class="card">
+        <div class="card-sector">Global Health · Sport for Development</div>
+        <div class="card-client">Grassroot Soccer</div>
+        <div class="card-title">Full system revamp following discovery & design phase; ongoing managed admin services</div>
+        <div class="card-tags">
+          <span class="tag highlight">System Revamp</span>
+          <span class="tag">Discovery & Design</span>
+          <span class="tag">NPSP</span>
+          <span class="tag">Managed Support</span>
+        </div>
+      </div>
+
+      <!-- Resultbook -->
+      <div class="card">
+        <div class="card-sector">EdTech / Startup</div>
+        <div class="card-client">Resultbook</div>
+        <div class="card-title">Initial 100 profile builds — data architecture, object configuration, and profile management setup</div>
+        <div class="card-tags">
+          <span class="tag">Data Architecture</span>
+          <span class="tag">Configuration</span>
+          <span class="tag">Profile Management</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DISCOVERY & DESIGN -->
+  <section class="section" id="discovery">
+    <div class="section-header">
+      <h2 class="section-title">Discovery & Design</h2>
+      <span class="section-count">05 projects</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-sector">International Development · UN</div>
+        <div class="card-client">UNOPS / SDG Lab</div>
+        <div class="card-title">RFP response and Survey Tool Assessment for the SDG Lab — discovery, vendor evaluation, and proof of concept</div>
+        <div class="card-tags">
+          <span class="tag highlight">Discovery</span>
+          <span class="tag">Survey Tool Assessment</span>
+          <span class="tag">RFP / RFQ</span>
+          <span class="tag">POC</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">International Development · UN</div>
+        <div class="card-client">UNOPS</div>
+        <div class="card-title">Grant Management Discovery & Design with proof of concept delivery — architecture blueprinting and stakeholder validation</div>
+        <div class="card-tags">
+          <span class="tag highlight">GMS</span>
+          <span class="tag highlight">Discovery</span>
+          <span class="tag">Architecture</span>
+          <span class="tag">POC</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Philanthropy · International</div>
+        <div class="card-client">Oak International</div>
+        <div class="card-title">Security & Sharing model redesign — Discovery & Design phase covering profiles, permission sets, OWD, and sharing rules</div>
+        <div class="card-tags">
+          <span class="tag highlight">Security & Sharing</span>
+          <span class="tag">Permissions</span>
+          <span class="tag">Discovery & Design</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Global Health · Sport for Development</div>
+        <div class="card-client">Grassroot Soccer</div>
+        <div class="card-title">End-to-end system revamp discovery: current-state audit, pain points, future architecture and roadmap</div>
+        <div class="card-tags">
+          <span class="tag highlight">System Audit</span>
+          <span class="tag">Roadmap</span>
+          <span class="tag">Discovery</span>
+          <span class="tag">NPSP</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">International Development · Grant Management</div>
+        <div class="card-client">GCERF</div>
+        <div class="card-title">GMS Discovery & Design — the foundation for subsequent full MVP implementation (see Implementations)</div>
+        <div class="card-tags">
+          <span class="tag highlight">GMS</span>
+          <span class="tag">Amp Impact</span>
+          <span class="tag">Discovery & Design</span>
+          <span class="tag">Workshops</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTALS & INTEGRATIONS -->
+  <section class="section" id="portals">
+    <div class="section-header">
+      <h2 class="section-title">Portals, Architecture & Specialist Projects</h2>
+      <span class="section-count">04 projects</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-sector">Financial Services · Insurance</div>
+        <div class="card-client">Momentum Metropolitan</div>
+        <div class="card-title">Phase II Partner Portal implementation — Experience Cloud configuration, partner onboarding flows, and permission architecture</div>
+        <div class="card-tags">
+          <span class="tag highlight">Experience Cloud</span>
+          <span class="tag">Partner Portal</span>
+          <span class="tag">Flows</span>
+          <span class="tag">Phase II Build</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Investment Management</div>
+        <div class="card-client">AXA IM</div>
+        <div class="card-title">Advanced Salesforce support including Experience site (AXA IM Impact Hub) rebranding, configuration, and ongoing admin</div>
+        <div class="card-tags">
+          <span class="tag highlight">Experience Cloud</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Advanced Admin</span>
+          <span class="tag">Recurring Support</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Consulting / Internal</div>
+        <div class="card-client">Vera (VeraConnect)</div>
+        <div class="card-title">Internal Salesforce project — VeraConnect system build supporting Vera's own operations and team management</div>
+        <div class="card-tags">
+          <span class="tag">Internal Project</span>
+          <span class="tag">System Build</span>
+          <span class="tag">Configuration</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Agriculture / Environment</div>
+        <div class="card-client">MMF</div>
+        <div class="card-title">Salesforce architecture review and 6-week project management support — solution design advisory and delivery oversight</div>
+        <div class="card-tags">
+          <span class="tag highlight">Architecture</span>
+          <span class="tag">Project Management</span>
+          <span class="tag">Advisory</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MANAGED SUPPORT -->
+  <section class="section" id="support">
+    <div class="section-header">
+      <h2 class="section-title">Managed Support Services</h2>
+      <span class="section-count">11 clients</span>
+    </div>
+
+    <p style="color:var(--muted); font-size:13px; margin-bottom:28px; max-width:600px;">
+      Long-term administrator and advanced support engagements — typically 6–12 months recurring, covering ongoing configuration, troubleshooting, enhancements, user support, and strategic Salesforce guidance.
+    </p>
+
+    <div class="support-grid">
+
+      <div class="support-item">
+        <div class="support-client">Oxfam International</div>
+        <div class="support-detail">Two concurrent recurring SLAs — advanced admin support across complex NPSP and programme management configuration</div>
+        <span class="support-badge">12 months · Recurring</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">WFP</div>
+        <div class="support-detail">World Food Programme — managed Salesforce support, UN sector</div>
+        <span class="support-badge">Recurring</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">IDH</div>
+        <div class="support-detail">Sustainable trade initiative — recurring managed admin services and integration support (including API/integration audit)</div>
+        <span class="support-badge">Recurring Admin</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">Climate-KIC</div>
+        <div class="support-detail">European climate innovation hub — advanced Salesforce support, 6-month recurring engagement</div>
+        <span class="support-badge">6 months · Advanced</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">AVPN</div>
+        <div class="support-detail">Asian Venture Philanthropy Network — advanced admin and Airtable integration support</div>
+        <span class="support-badge">Advanced Support</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">AXA IM</div>
+        <div class="support-detail">Investment manager — 6-month recurring auto-renew support including Experience Cloud management</div>
+        <span class="support-badge">6 months · Auto-Renew</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">GCERF</div>
+        <div class="support-detail">Post-implementation managed support for the GMS — 16 hours/month, 6 months recurring</div>
+        <span class="support-badge">6 months · 16 hrs/mo</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">Oak Philanthropy</div>
+        <div class="support-detail">Recurring 6-month managed admin support for one of the Oak family of foundations</div>
+        <span class="support-badge">6 months · Auto-Renew</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">Grassroot Soccer</div>
+        <div class="support-detail">Ongoing managed admin services following system revamp delivery</div>
+        <span class="support-badge">Recurring Admin</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">MMF</div>
+        <div class="support-detail">Managed support services — 6-month recurring engagement</div>
+        <span class="support-badge">6 months · Recurring</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">Church of England</div>
+        <div class="support-detail">Salesforce managed services for the national church — administration, configuration support, and user enablement</div>
+        <span class="support-badge">Managed Services</span>
+      </div>
+
+      <div class="support-item">
+        <div class="support-client">Frontline AIDS</div>
+        <div class="support-detail">12-month recurring Salesforce support for the global HIV/AIDS advocacy organisation</div>
+        <span class="support-badge">12 months · Recurring</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="section" id="capabilities">
+    <div class="section-header">
+      <h2 class="section-title">Capabilities</h2>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-sector">Platform</div>
+        <div class="card-client" style="font-size:18px">Salesforce Core</div>
+        <div class="card-tags" style="margin-top:14px">
+          <span class="tag highlight">Flow Builder</span>
+          <span class="tag highlight">NPSP</span>
+          <span class="tag highlight">Amp Impact</span>
+          <span class="tag">Permission Sets</span>
+          <span class="tag">Profiles</span>
+          <span class="tag">Sharing Rules</span>
+          <span class="tag">OWD</span>
+          <span class="tag">Reports & Dashboards</span>
+          <span class="tag">Approval Processes</span>
+          <span class="tag">SOQL</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Delivery</div>
+        <div class="card-client" style="font-size:18px">Project & Delivery</div>
+        <div class="card-tags" style="margin-top:14px">
+          <span class="tag highlight">Discovery & Design</span>
+          <span class="tag highlight">Architecture</span>
+          <span class="tag">Requirements Workshops</span>
+          <span class="tag">UAT</span>
+          <span class="tag">User Stories</span>
+          <span class="tag">Data Migration</span>
+          <span class="tag">Deployment (Gearset)</span>
+          <span class="tag">Technical Documentation</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Integrations & Tools</div>
+        <div class="card-client" style="font-size:18px">Integrations</div>
+        <div class="card-tags" style="margin-top:14px">
+          <span class="tag highlight">Make.com</span>
+          <span class="tag highlight">Airtable</span>
+          <span class="tag">DocuSign</span>
+          <span class="tag">Experience Cloud</span>
+          <span class="tag">SOAP / REST API</span>
+          <span class="tag">Lightning Email Templates</span>
+          <span class="tag">Tooling API</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sector">Sectors</div>
+        <div class="card-client" style="font-size:18px">Sectors Served</div>
+        <div class="card-tags" style="margin-top:14px">
+          <span class="tag highlight">International Development</span>
+          <span class="tag highlight">Philanthropy</span>
+          <span class="tag">Grant Management</span>
+          <span class="tag">Climate & Environment</span>
+          <span class="tag">Financial Services</span>
+          <span class="tag">Global Health</span>
+          <span class="tag">Faith Sector</span>
+          <span class="tag">Food Innovation</span>
+          <span class="tag">UN Agencies</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-note">Nerissa · Salesforce Consultant at Vera</div>
+  <div class="footer-note">All client work conducted at Vera Solutions</div>
+</footer>
+
+<script>
+  // Active pill on scroll
+  const sections = document.querySelectorAll('.section');
+  const pills = document.querySelectorAll('.pill');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        pills.forEach(p => {
+          p.classList.toggle('active', p.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth pill click
+  pills.forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelector(pill.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
